@@ -568,9 +568,9 @@ class WillBeAuthor:
             messagebox.showerror(self.language.cannot_write[0], self.language.cannot_write[1])
             raise extend_exception.FatalError
         if save_complete:
+            self.is_save = True
             self.save_cvs_color()
             self.change_titlebar()
-            self.is_save = True
         return
 
     def exit_as_save(self) -> None:
@@ -1143,7 +1143,6 @@ def main() -> None:
     if file_flag:
         author.open_file(open_click_file_name)
     # オートセーブその他の再帰呼び出し
-    author.save_cvs_color()
     try:
         with open("conf/init_done.txt", "w") as init_done_file:
             init_done_file.write("")
