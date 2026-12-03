@@ -207,7 +207,7 @@ class WillBeAuthor:
         self.save_flag_cvs = tk.Canvas(self.root, height=5)
         self.save_flag_cvs.pack(side="bottom", fill="x")
 
-    def save_cvs_color(self) -> None:
+    def save_cvs_color(self, width=1, height=1) -> None:
         """
         キャンバスの幅と高さを取得し、保存時緑、未保存時赤に塗り替え
         :return:
@@ -218,7 +218,7 @@ class WillBeAuthor:
         if self.is_save:
             self.save_flag_cvs.create_rectangle(0, 0, width, height, fill="green", tags="status")
         else:
-            self.save_flag_cvs.create_rectangle(0, 0, width, height, fill="red", tags="status")
+                    self.save_flag_cvs.create_rectangle(0, 0, width, height, fill="red", tags="status")
 
     def cvs_alert(self):
         width : int = self.save_flag_cvs.winfo_width()
@@ -366,6 +366,7 @@ class WillBeAuthor:
         auto_indent: bool = self.indent.auto_indent_enable()
         half_space: bool = self.indent.half_space_checker()
         self.titlebar_string_connect(auto_indent, half_space)
+        self.save_cvs_color()
         # self.title_thread: threading.Thread = threading.Thread(target=self.titlebar_string_thread, args=(auto_indent, half_space))
         # self.title_thread.start()
 
